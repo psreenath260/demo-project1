@@ -60,7 +60,7 @@ Xt = tsne.fit_transform(Xp[idx])
 
 # ---------------------------------------------------------------- 3. KMeans
 sil = {}
-for k in range(2, 11):
+for k in range(2, 15):
     km = KMeans(n_clusters=k, n_init=10, random_state=RNG_SEED).fit(Xp)
     sil[k] = float(silhouette_score(Xp, km.labels_, sample_size=5000,
                                     random_state=RNG_SEED))
@@ -90,14 +90,27 @@ results["kmeans_ARI_vs_family"] = round(
     float(adjusted_rand_score(fam, labels_km)), 3)
 
 # ---------------------------------------------------------------- 4. DBSCAN
-db = DBSCAN(eps=0.35, min_samples=20).fit(Xp)
-labels_db = db.labels_
-n_db = len(set(labels_db)) - (1 if -1 in labels_db else 0)
-results["dbscan"] = {
-    "eps": 0.35, "min_samples": 20, "n_clusters": int(n_db),
-    "noise_fraction": round(float((labels_db == -1).mean()), 3),
-}
-print(f"DBSCAN: {n_db} clusters, {(labels_db == -1).mean():.1%} noise")
+# density-based clustering needs a scale (eps); scan it and keep the value
+# giving the richest structure with acceptable noise
+scan = {}
+for eps in [0.05, 0.08, 0.10, 0.15, 0.20, 0.25, 0.35]:
+    lab = DBSCAN(eps=eps, min_samples=20).fit(Xp).labels_
+    n_c = len(set(lab)) - (1 if -1 in lab else 0)
+    noise = float((lab == -1).mean())
+    scan[eps] = {"n_clusters": n_c, "noise_fraction": round(noise, 3)}
+    print(f"  DBSCAN eps={eps}: {n_c} clusters, {noise:.1%} noise")
+ok = {e: v for e, v in scan.items() if v["noise_fraction"] < 0.5}
+best_eps = max(ok, key=lambda e: ok[e]["n_clusters"])
+labels_db = DBSCAN(eps=best_eps, min_samples=20).fit(Xp).labels_
+n_db = scan[best_eps]["n_clusters"]
+results["dbscan_eps_scan"] = {str(k): v for k, v in scan.items()}
+results["dbscan"] = {"eps": best_eps, "min_samples": 20, "n_clusters": int(n_db),
+                     "noise_fraction": scan[best_eps]["noise_fraction"],
+                     "ARI_vs_family": round(float(
+                         adjusted_rand_score(fam[labels_db != -1],
+                                             labels_db[labels_db != -1])), 3)}
+print(f"DBSCAN chosen eps={best_eps}: {n_db} clusters, "
+      f"{scan[best_eps]['noise_fraction']:.1%} noise")
 
 # ---------------------------------------------------------------- 5. plots
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))

@@ -1,0 +1,144 @@
+{
+  "pca_components_for_90pct_variance": 39,
+  "kmeans_silhouette_by_k": {
+    "2": 0.284,
+    "3": 0.316,
+    "4": 0.313,
+    "5": 0.357,
+    "6": 0.347,
+    "7": 0.379,
+    "8": 0.386,
+    "9": 0.395,
+    "10": 0.403
+  },
+  "kmeans_best_k": 10,
+  "kmeans_clusters": {
+    "0": {
+      "size": 6031,
+      "top_elements": [
+        "O",
+        "Cu",
+        "Ba",
+        "La"
+      ],
+      "mean_Tc": 36.7,
+      "median_Tc": 28.1,
+      "dominant_family": "cuprate"
+    },
+    "1": {
+      "size": 943,
+      "top_elements": [
+        "B",
+        "Ni",
+        "C",
+        "Mg"
+      ],
+      "mean_Tc": 9.2,
+      "median_Tc": 5.3,
+      "dominant_family": "other"
+    },
+    "2": {
+      "size": 451,
+      "top_elements": [
+        "C",
+        "Y",
+        "Mo",
+        "Th"
+      ],
+      "mean_Tc": 7.5,
+      "median_Tc": 7.2,
+      "dominant_family": "other"
+    },
+    "3": {
+      "size": 774,
+      "top_elements": [
+        "Nb",
+        "Al",
+        "Sn",
+        "N"
+      ],
+      "mean_Tc": 10.2,
+      "median_Tc": 9.8,
+      "dominant_family": "other"
+    },
+    "4": {
+      "size": 287,
+      "top_elements": [
+        "Zr",
+        "Ni",
+        "Co",
+        "Rh"
+      ],
+      "mean_Tc": 3.7,
+      "median_Tc": 3.1,
+      "dominant_family": "other"
+    },
+    "5": {
+      "size": 471,
+      "top_elements": [
+        "V",
+        "Ga",
+        "Si",
+        "Zr"
+      ],
+      "mean_Tc": 6.8,
+      "median_Tc": 6.3,
+      "dominant_family": "other"
+    },
+    "6": {
+      "size": 1523,
+      "top_elements": [
+        "Fe",
+        "As",
+        "O",
+        "Se"
+      ],
+      "mean_Tc": 15.9,
+      "median_Tc": 13.4,
+      "dominant_family": "iron-based"
+    },
+    "7": {
+      "size": 250,
+      "top_elements": [
+        "Ti",
+        "Nb",
+        "V",
+        "N"
+      ],
+      "mean_Tc": 3.8,
+      "median_Tc": 3.5,
+      "dominant_family": "other"
+    },
+    "8": {
+      "size": 142,
+      "top_elements": [
+        "Be",
+        "U",
+        "Rh",
+        "W"
+      ],
+      "mean_Tc": 2.1,
+      "median_Tc": 0.5,
+      "dominant_family": "other"
+    },
+    "9": {
+      "size": 5185,
+      "top_elements": [
+        "Si",
+        "La",
+        "Sn",
+        "S"
+      ],
+      "mean_Tc": 3.7,
+      "median_Tc": 1.8,
+      "dominant_family": "other"
+    }
+  },
+  "kmeans_ARI_vs_family": 0.492,
+  "dbscan": {
+    "eps": 0.35,
+    "min_samples": 20,
+    "n_clusters": 1,
+    "noise_fraction": 0.005
+  }
+}
