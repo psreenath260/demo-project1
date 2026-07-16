@@ -1,0 +1,26 @@
+{
+  "raw_entries": 16414,
+  "unparseable_dropped": 8,
+  "duplicate_groups": 318,
+  "ambiguous_dropped": 38,
+  "clean_entries": 16057,
+  "family_counts": {
+    "other": 8993,
+    "cuprate": 5622,
+    "iron-based": 1442
+  },
+  "magpie_nan_dropped": 0,
+  "magpie_features": 132,
+  "elemfrac_features": 85,
+  "final_entries": 16057,
+  "Tc_describe": {
+    "count": 16057.0,
+    "mean": 18.1,
+    "std": 27.12,
+    "min": 0.0,
+    "25%": 0.08,
+    "50%": 5.0,
+    "75%": 23.0,
+    "max": 143.0
+  }
+}
