@@ -139,7 +139,11 @@ best_est = {"Gradient boosting": gb.best_estimator_,
             "Random forest": rf.best_estimator_}.get(best_name, gb.best_estimator_)
 print(f"\nBest model: {best_name} — comparing random 5-fold vs LOGO CV")
 
-kf_scores = cross_val_score(best_est, X, y, cv=5, n_jobs=1)
+# shuffle=True matters: the processed table is formula-sorted, so unshuffled
+# folds would put chemically similar rows in the same fold
+from sklearn.model_selection import KFold
+kf_scores = cross_val_score(best_est, X, y,
+                            cv=KFold(5, shuffle=True, random_state=RNG_SEED), n_jobs=1)
 logo_scores, logo_groups = [], []
 for tr_idx, te_idx in LeaveOneGroupOut().split(X, y, groups):
     est = best_est.__class__(**best_est.get_params())
@@ -205,7 +209,7 @@ ax.bar(np.arange(len(vals)), vals, color=colors)
 ax.set_xticks(np.arange(len(vals)), labels, fontsize=8)
 ax.axhline(0, color="#555555", lw=0.8)
 ax.set_ylabel("$R^2$")
-ax.set_title(f"Random 5-fold vs leave-one-group-out CV ({best_name})")
+ax.set_title(f"Random (shuffled) 5-fold vs leave-one-group-out CV ({best_name})")
 fig.savefig(FIGS / "mp1_logo_cv.png")
 plt.close(fig)
 

@@ -1,0 +1,27 @@
+{
+  "pool_size": 4000,
+  "n_init": 20,
+  "n_iterations": 120,
+  "n_repeats": 10,
+  "best_possible_Tc": 135.8,
+  "best_formula": "Hg0.75Ba2.07Ca2.07Cu3.11O8.208",
+  "top1pct_threshold_K": 100.0,
+  "random": {
+    "mean_final_best_Tc": 119.2,
+    "found_global_best_runs": 2,
+    "iters_to_top1pct_mean": 45.2,
+    "iters_to_top1pct_failures": 1
+  },
+  "greedy": {
+    "mean_final_best_Tc": 131.4,
+    "found_global_best_runs": 8,
+    "iters_to_top1pct_mean": 30.0,
+    "iters_to_top1pct_failures": 0
+  },
+  "ei": {
+    "mean_final_best_Tc": 130.4,
+    "found_global_best_runs": 8,
+    "iters_to_top1pct_mean": 23.8,
+    "iters_to_top1pct_failures": 0
+  }
+}

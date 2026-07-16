@@ -197,13 +197,57 @@ candidate pool, using Bayesian optimization vs random search?
 
 ![active learning](results/figures/mp3_active_learning.png)
 
-<!--MP3_TEXT-->
+| strategy | experiments to reach top-1% (≥100 K), mean | runs finding the global best (of 10) | mean best T_c after 140 experiments |
+|---|---|---|---|
+| random search | 45.2 (1 run of 10 **never** reached it in 140) | 2 / 10 | 119.2 K |
+| GP greedy (exploit mean) | 30.0 | 8 / 10 | 131.4 K |
+| **GP + expected improvement** | **23.8** | **8 / 10** | 130.4 K |
+
+(The band in the figure is mean ± std over repeats; individual curves are capped by the pool
+maximum of 135.8 K.)
+
+**Interpretation.**
+- Both GP-guided strategies discover a top-1% superconductor roughly **twice as fast** as
+  random search, and find the global optimum (the Hg-1223 cuprate) in 8/10 campaigns where
+  random search succeeds in only 2/10. After 20 random seed measurements + ~4–10 guided
+  acquisitions, the surrogate has already located the cuprate region of composition space.
+- **EI vs greedy:** EI reaches the top-1% region fastest (23.8 vs 30.0 experiments) because
+  its exploration term follows GP uncertainty instead of only the predicted mean; by the end
+  of the budget the two are statistically indistinguishable here, because the dataset's
+  high-T_c region is broad — once any strategy finds cuprates, exploitation suffices. The
+  designed benefit of EI is the *early* phase, which is exactly what matters when experiments
+  are expensive.
+- The GP kernel hyperparameters (anisotropic Matern-5/2 length scales + noise level) are
+  re-fitted by marginal-likelihood maximization at every iteration — hyperoptimization is
+  part of the loop itself, and with ~10^2 training points it remains cheap, which is what
+  makes GPs the standard surrogate for small-data active learning in materials science.
 
 ---
 
 ## Overall conclusions
 
-<!--CONCLUSIONS-->
+1. **Composition alone predicts T_c well within known chemistry.** Magpie features + a tuned
+   random forest reach test **R² = 0.85, MAE = 5.3 K** on 16k experimental records,
+   reproducing the published benchmark on this dataset. Linear models cap at R² ≈ 0.47:
+   the composition–T_c relation is intrinsically non-linear.
+2. **…but the models do not extrapolate.** Leave-one-group-out validation over physical
+   superconductor families gives **negative R²** for every held-out family. Random-split
+   metrics answer an interpolation question only; honest evaluation for materials *discovery*
+   must be group-wise.
+3. **Unsupervised structure mirrors physics.** With only element-concentration features,
+   PCA/t-SNE + KMeans/DBSCAN recover the known superconductor taxonomy (cuprates,
+   iron-pnictides, A15/Nb alloys, borocarbides, heavy-fermion compounds; DBSCAN ARI 0.60
+   vs the physical families) — and the high-T_c region of the map lies entirely inside
+   cuprate chemistry.
+4. **Active learning halves the cost of discovery.** A GP surrogate with expected improvement
+   finds a top-1% (≥100 K) superconductor in **~24 experiments** where random search needs
+   **~45 and sometimes fails outright**, and it recovers the global optimum (Hg-1223,
+   135.8 K) in 8/10 campaigns vs 2/10. This is the practical pay-off of Bayesian
+   optimization when each data point is an expensive experiment.
+5. **Methodological through-line.** The three parts are consistent: supervised models exploit
+   exactly the family structure that unsupervised learning reveals (point 3 explains both the
+   success in point 1 and the failure in point 2), and active learning succeeds precisely by
+   *finding* that structure with few measurements (point 4).
 
 ## Reproducibility
 
