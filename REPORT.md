@@ -67,9 +67,22 @@ an alpha grid for the linear models, and a manual architecture search for the ML
 
 ### Results (held-out test set)
 
-<!--MP1_TABLE-->
+| Model | test R² | test MAE (K) | test RMSE (K) | tuned hyperparameters |
+|---|---|---|---|---|
+| Ridge (linear, L2) | 0.465 | 13.94 | 19.77 | alpha = 10 |
+| Lasso (linear, L1) | 0.465 | 13.94 | 19.77 | alpha ≈ 0.03 |
+| Decision tree | 0.722 | 7.29 | 14.24 | depth 24, min_leaf 7 |
+| **Random forest** | **0.849** | **5.31** | **10.49** | 260 trees, depth 20, max_features 0.31 |
+| Gradient boosting | 0.844 | 5.38 | 10.68 | lr 0.077, 530 iters, 233 leaf nodes |
+| Neural network (MLP) | 0.751 | 7.56 | 13.49 | (256, 128, 64), early stopping |
 
-<!--MP1_TEXT-->
+**Interpretation.** Regularized linear models plateau at R² ≈ 0.47 regardless of the
+regularization type or strength — the composition→T_c relation is strongly non-linear
+(e.g. T_c depends non-monotonically on doping). A single decision tree already doubles the
+explained variance; the tuned ensembles reach **R² ≈ 0.85, MAE ≈ 5.3 K**, in line with the
+random-forest benchmark of Stanev et al. (2018) on the same data. The MLP (best of three
+manually compared architectures) lands between the single tree and the ensembles —
+tree ensembles remain the strongest tabular baseline at this dataset size.
 
 ![models](results/figures/mp1_models.png)
 
@@ -77,7 +90,12 @@ an alpha grid for the linear models, and a manual architecture search for the ML
 
 ![importances](results/figures/mp1_importances.png)
 
-<!--MP1_FEATURES-->
+The most important features are physically sensible: **spread of the ground-state atomic
+volume** and **space-group number** across constituent elements (structural diversity of the
+constituents), **electronegativity range and spread** (charge transfer / ionicity, essential
+for cuprate physics), **number of unfilled electronic states** and **d-valence spread**
+(band filling), and **mean melting temperature** (bonding strength). No single feature
+dominates — T_c prediction needs many weak chemical signals combined non-linearly.
 
 ### Random K-fold vs leave-one-group-out (LOGO) validation
 
@@ -87,7 +105,20 @@ question "can I extrapolate to a **new** materials class?"
 
 ![logo](results/figures/mp1_logo_cv.png)
 
-<!--MP1_LOGO-->
+| validation scheme | R² |
+|---|---|
+| random (shuffled) 5-fold | 0.82 – 0.86 (mean 0.84) |
+| LOGO: hold out all cuprates | **−1.13** |
+| LOGO: hold out all iron-based | **−0.90** |
+| LOGO: hold out all "other" | **−6.84** |
+
+The contrast is dramatic and is the single most important lesson of MP1: the same model that
+interpolates with R² ≈ 0.84 is **worse than predicting the mean** (negative R²) for every
+family it has never seen. The model learns family-specific composition–T_c patterns, not
+transferable physics. Reported CV metrics for materials-informatics models are therefore only
+meaningful **within** the chemistry covered by the training data — a model intended for
+discovery of genuinely new materials classes must be validated group-wise, exactly as
+practiced in the course.
 
 ---
 
