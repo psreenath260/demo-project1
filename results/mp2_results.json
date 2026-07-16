@@ -9,12 +9,52 @@
     "7": 0.379,
     "8": 0.386,
     "9": 0.395,
-    "10": 0.403
+    "10": 0.403,
+    "11": 0.416,
+    "12": 0.429,
+    "13": 0.439,
+    "14": 0.436
   },
-  "kmeans_best_k": 10,
+  "kmeans_best_k": 13,
   "kmeans_clusters": {
     "0": {
-      "size": 6031,
+      "size": 1519,
+      "top_elements": [
+        "Fe",
+        "As",
+        "O",
+        "Se"
+      ],
+      "mean_Tc": 16.0,
+      "median_Tc": 13.4,
+      "dominant_family": "iron-based"
+    },
+    "1": {
+      "size": 444,
+      "top_elements": [
+        "C",
+        "Y",
+        "Mo",
+        "Th"
+      ],
+      "mean_Tc": 7.6,
+      "median_Tc": 7.4,
+      "dominant_family": "other"
+    },
+    "2": {
+      "size": 4140,
+      "top_elements": [
+        "Sn",
+        "S",
+        "Mo",
+        "Ti"
+      ],
+      "mean_Tc": 4.1,
+      "median_Tc": 1.9,
+      "dominant_family": "other"
+    },
+    "3": {
+      "size": 6035,
       "top_elements": [
         "O",
         "Cu",
@@ -22,91 +62,55 @@
         "La"
       ],
       "mean_Tc": 36.7,
-      "median_Tc": 28.1,
+      "median_Tc": 28.0,
       "dominant_family": "cuprate"
     },
-    "1": {
-      "size": 943,
+    "4": {
+      "size": 309,
       "top_elements": [
-        "B",
-        "Ni",
-        "C",
-        "Mg"
+        "Ge",
+        "Pt",
+        "Pd",
+        "Y"
       ],
-      "mean_Tc": 9.2,
-      "median_Tc": 5.3,
+      "mean_Tc": 1.9,
+      "median_Tc": 1.1,
       "dominant_family": "other"
     },
-    "2": {
-      "size": 451,
-      "top_elements": [
-        "C",
-        "Y",
-        "Mo",
-        "Th"
-      ],
-      "mean_Tc": 7.5,
-      "median_Tc": 7.2,
-      "dominant_family": "other"
-    },
-    "3": {
-      "size": 774,
+    "5": {
+      "size": 784,
       "top_elements": [
         "Nb",
         "Al",
         "Sn",
         "N"
       ],
-      "mean_Tc": 10.2,
-      "median_Tc": 9.8,
+      "mean_Tc": 10.1,
+      "median_Tc": 9.7,
       "dominant_family": "other"
     },
-    "4": {
-      "size": 287,
+    "6": {
+      "size": 289,
       "top_elements": [
         "Zr",
         "Ni",
         "Co",
         "Rh"
       ],
-      "mean_Tc": 3.7,
+      "mean_Tc": 3.6,
       "median_Tc": 3.1,
       "dominant_family": "other"
     },
-    "5": {
-      "size": 471,
+    "7": {
+      "size": 489,
       "top_elements": [
         "V",
         "Ga",
         "Si",
-        "Zr"
+        "Ti"
       ],
       "mean_Tc": 6.8,
       "median_Tc": 6.3,
-      "dominant_family": "other"
-    },
-    "6": {
-      "size": 1523,
-      "top_elements": [
-        "Fe",
-        "As",
-        "O",
-        "Se"
-      ],
-      "mean_Tc": 15.9,
-      "median_Tc": 13.4,
-      "dominant_family": "iron-based"
-    },
-    "7": {
-      "size": 250,
-      "top_elements": [
-        "Ti",
-        "Nb",
-        "V",
-        "N"
-      ],
-      "mean_Tc": 3.8,
-      "median_Tc": 3.5,
       "dominant_family": "other"
     },
     "8": {
@@ -122,23 +126,90 @@
       "dominant_family": "other"
     },
     "9": {
-      "size": 5185,
+      "size": 540,
       "top_elements": [
         "Si",
-        "La",
-        "Sn",
-        "S"
+        "Ir",
+        "Pt",
+        "Ru"
       ],
-      "mean_Tc": 3.7,
-      "median_Tc": 1.8,
+      "mean_Tc": 2.5,
+      "median_Tc": 2.0,
+      "dominant_family": "other"
+    },
+    "10": {
+      "size": 221,
+      "top_elements": [
+        "In",
+        "Ce",
+        "Te",
+        "Co"
+      ],
+      "mean_Tc": 1.9,
+      "median_Tc": 1.6,
+      "dominant_family": "other"
+    },
+    "11": {
+      "size": 947,
+      "top_elements": [
+        "B",
+        "Ni",
+        "C",
+        "Mg"
+      ],
+      "mean_Tc": 9.2,
+      "median_Tc": 5.3,
+      "dominant_family": "other"
+    },
+    "12": {
+      "size": 198,
+      "top_elements": [
+        "La",
+        "In",
+        "Se",
+        "Al"
+      ],
+      "mean_Tc": 3.4,
+      "median_Tc": 3.5,
       "dominant_family": "other"
     }
   },
-  "kmeans_ARI_vs_family": 0.492,
+  "kmeans_ARI_vs_family": 0.415,
+  "dbscan_eps_scan": {
+    "0.05": {
+      "n_clusters": 70,
+      "noise_fraction": 0.416
+    },
+    "0.08": {
+      "n_clusters": 80,
+      "noise_fraction": 0.313
+    },
+    "0.1": {
+      "n_clusters": 76,
+      "noise_fraction": 0.265
+    },
+    "0.15": {
+      "n_clusters": 58,
+      "noise_fraction": 0.167
+    },
+    "0.2": {
+      "n_clusters": 34,
+      "noise_fraction": 0.1
+    },
+    "0.25": {
+      "n_clusters": 11,
+      "noise_fraction": 0.054
+    },
+    "0.35": {
+      "n_clusters": 1,
+      "noise_fraction": 0.005
+    }
+  },
   "dbscan": {
-    "eps": 0.35,
+    "eps": 0.08,
     "min_samples": 20,
-    "n_clusters": 1,
-    "noise_fraction": 0.005
+    "n_clusters": 80,
+    "noise_fraction": 0.313,
+    "ARI_vs_family": 0.602
   }
 }
