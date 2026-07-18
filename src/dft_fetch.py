@@ -91,8 +91,10 @@ def fetch_alexandria(n=300):
 def fetch_aflow(n=400, per_page=100):
     """AFLUX. Bare property names only expose columns; a '(*)' argument is an
     existence FILTER — the old ael_bulk_modulus_vrh(*) cut results to entries
-    with AEL elastic data (~15). Now unfiltered, binaries+ternaries, paginated."""
-    base = ("species((Mg:Al:Si:Ca:Ti:Zr:Y:Hf:W:Cr),(O:N:C:B)),nspecies(2,3),"
+    with AEL elastic data (~15). Now unfiltered, binaries+ternaries, paginated.
+    NB: in AFLUX arguments ',' is AND and ':' is OR, so 2-or-3 species must be
+    written nspecies(2:3) — nspecies(2,3) matches nothing."""
+    base = ("species((Mg:Al:Si:Ca:Ti:Zr:Y:Hf:W:Cr),(O:N:C:B)),nspecies(2:3),"
             "ael_bulk_modulus_vrh,ael_shear_modulus_vrh,ael_poisson_ratio,"
             "agl_debye,agl_thermal_conductivity_300K,Egap,enthalpy_formation_atom,"
             "density,compound")
@@ -100,13 +102,13 @@ def fetch_aflow(n=400, per_page=100):
     for page in range(1, max(1, n // per_page) + 1):
         js = _get_json(f"https://aflow.org/API/aflux/?{base},paging({page},{per_page})",
                        timeout=90)
-        if not js:
+        if not isinstance(js, list) or not js:   # AFLUX errors come back as a dict
             break
         frames.append(pd.DataFrame(js))
         if len(js) < per_page:
             break
     if not frames:
-        return _norm(pd.DataFrame())
+        raise RuntimeError("AFLUX returned no entries — check summons syntax")
     d = pd.concat(frames, ignore_index=True).rename(columns={
         "compound": "formula", "Egap": "eg_dft", "enthalpy_formation_atom": "Ef",
         "density": "rho_dft", "ael_bulk_modulus_vrh": "K_vrh",
